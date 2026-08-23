@@ -1,0 +1,848 @@
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كانتون بريدج | وسيطك الموثوق بين الصين والعالم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1E3D; --ink-2:#132a52;
+    --porcelain:#F6F3EA; --paper:#FFFDF9;
+    --gold:#C9962E; --gold-bright:#E4B54A;
+    --jade:#146B62; --jade-bright:#1C8A7E;
+    --charcoal:#1A1D22; --muted:#5C6B7A;
+    --line:rgba(11,30,61,0.12);
+    --shadow: 0 20px 50px -20px rgba(11,30,61,0.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--porcelain); color:var(--charcoal); font-family:'IBM Plex Sans Arabic', sans-serif; line-height:1.7; overflow-x:hidden;}
+  h1,h2,h3,.display{font-family:'Tajawal', sans-serif; font-weight:900; color:var(--ink); letter-spacing:-0.01em;}
+  .mono{font-family:'Space Mono', monospace; letter-spacing:0.03em;}
+  a{color:inherit; text-decoration:none; cursor:pointer;}
+  img{max-width:100%; display:block;}
+  .container{width:min(1180px, 92%); margin-inline:auto;}
+  :focus-visible{outline:3px solid var(--gold); outline-offset:3px;}
+  button{font-family:inherit; cursor:pointer;}
+ 
+  /* ================= SPLASH INTRO ================= */
+  #splash{
+    position:fixed; inset:0; z-index:9999; overflow:hidden;
+    background:linear-gradient(180deg,#FBE3AE 0%,#F0BD6C 16%,#D9A140 30%,#1C8A7E 52%,#0B1E3D 100%);
+    transition:opacity .8s ease, visibility .8s ease;
+  }
+  #splash.hide{opacity:0; visibility:hidden; pointer-events:none;}
+  .sp-sun{position:absolute; top:12%; right:16%; width:100px; height:100px; border-radius:50%;
+    background:radial-gradient(circle,#FFF6DE,#F7D28A 55%,transparent 72%);
+    box-shadow:0 0 90px 34px rgba(247,210,138,0.55); animation:spSun 2s ease-out both;}
+  @keyframes spSun{from{transform:translateY(70px); opacity:0;} to{transform:translateY(0); opacity:1;}}
+  .sp-cloud{position:absolute; font-size:34px; opacity:.8; filter:drop-shadow(0 4px 6px rgba(0,0,0,.15)); animation:spDrift linear infinite;}
+  .sp-cloud.c1{top:18%; left:-10%; animation-duration:22s;}
+  .sp-cloud.c2{top:28%; left:-20%; animation-duration:30s; font-size:26px; animation-delay:-6s;}
+  @keyframes spDrift{from{transform:translateX(0);} to{transform:translateX(130vw);}}
+  .sp-sea{position:absolute; bottom:0; left:0; right:0; height:40%;}
+  .sp-wave{position:absolute; bottom:0; width:220%; height:100%;}
+  .sp-wave.w1{fill:rgba(255,255,255,0.14); animation:spWave 9s linear infinite;}
+  .sp-wave.w2{fill:rgba(11,30,61,0.28); bottom:-6px; animation:spWave 13s linear infinite reverse;}
+  @keyframes spWave{from{transform:translateX(0);} to{transform:translateX(-45%);}}
+  .sp-island{position:absolute; bottom:9%; left:9%; font-size:60px; filter:drop-shadow(0 12px 18px rgba(0,0,0,.3)); animation:spIsland 1.3s ease-out .4s both;}
+  @keyframes spIsland{from{opacity:0; transform:scale(.7) translateY(20px);} to{opacity:1; transform:scale(1) translateY(0);}}
+  .sp-ship{position:absolute; bottom:20%; right:-12%; font-size:50px; filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));
+    animation:spSail 4.6s cubic-bezier(.5,.05,.5,.95) both, spBob 1.5s ease-in-out infinite;}
+  @keyframes spSail{from{right:-12%;} to{right:64%;}}
+  @keyframes spBob{0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-9px) rotate(2deg);}}
+  .sp-text{position:absolute; top:9%; left:50%; transform:translateX(-50%); text-align:center; color:#fff; opacity:0; animation:spText 1s ease-out 4.3s both;}
+  .sp-text .mono{display:block; font-size:.72rem; color:rgba(255,255,255,.75); margin-bottom:8px;}
+  .sp-text h1{color:#fff; font-size:clamp(1.6rem,4vw,2.4rem);}
+  .sp-text p{color:rgba(255,255,255,.8); font-size:.92rem; margin-top:6px;}
+  @keyframes spText{to{opacity:1;}}
+  #skipSplash{position:absolute; bottom:7%; left:50%; transform:translateX(-50%); z-index:2; opacity:0; animation:spText 1s ease-out .6s both;}
+ 
+  /* ================= NAV ================= */
+  header{position:sticky; top:0; z-index:100; background:rgba(246,243,234,0.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  nav{display:flex; align-items:center; justify-content:space-between; padding:16px 0; gap:16px;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Tajawal',sans-serif; font-weight:900; font-size:1.2rem; color:var(--ink);}
+  .logo-mark{width:38px; height:38px; border-radius:8px; background:linear-gradient(135deg,var(--jade),var(--ink)); display:flex; align-items:center; justify-content:center; color:var(--gold-bright); font-family:'Space Mono',monospace; font-weight:700; font-size:1rem; flex-shrink:0;}
+  .nav-links{display:flex; gap:28px; font-size:0.92rem; color:var(--ink-2);}
+  .nav-links a{position:relative; padding:4px 0;}
+  .nav-links a::after{content:''; position:absolute; right:0; bottom:-2px; width:0; height:2px; background:var(--gold); transition:width .25s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-actions{display:flex; gap:10px; flex-shrink:0;}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:11px 22px; border-radius:999px; font-weight:600; font-size:0.88rem; border:none; transition:transform .2s ease, box-shadow .2s ease, background .2s ease;}
+  .btn-primary{background:var(--jade); color:#fff; box-shadow:0 10px 25px -8px rgba(20,107,98,0.55);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 30px -8px rgba(20,107,98,0.65);}
+  .btn-gold{background:var(--gold); color:var(--ink);}
+  .btn-gold:hover{transform:translateY(-2px); background:var(--gold-bright);}
+  .btn-ghost{border:1.5px solid var(--ink); color:var(--ink); background:transparent;}
+  .btn-ghost:hover{background:var(--ink); color:#fff;}
+  .btn-sm{padding:8px 16px; font-size:.82rem;}
+  .btn-block{width:100%; justify-content:center;}
+ 
+  /* ================= VIEW SWITCHING ================= */
+  .view[hidden]{display:none;}
+ 
+  /* ================= HERO ================= */
+  .hero{position:relative; padding:80px 0 60px; background:radial-gradient(1000px 500px at 85% -10%, rgba(20,107,98,0.10), transparent 60%), radial-gradient(700px 400px at 10% 110%, rgba(201,150,46,0.12), transparent 60%); overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center;}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:0.8rem; color:var(--jade); font-weight:600; background:rgba(20,107,98,0.08); padding:7px 16px; border-radius:999px; margin-bottom:22px; border:1px solid rgba(20,107,98,0.18);}
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--jade); animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.35;}}
+  .hero h1{font-size:clamp(2.1rem,4.4vw,3.4rem); line-height:1.25; margin-bottom:22px;}
+  .hero h1 span{color:var(--jade);}
+  .hero p.lead{font-size:1.06rem; color:var(--muted); max-width:52ch; margin-bottom:32px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:44px;}
+  .stats-row{display:flex; gap:0; border-top:1px solid var(--line); padding-top:26px;}
+  .stat{flex:1; padding-inline-end:18px;}
+  .stat b{display:block; font-family:'Tajawal',sans-serif; font-size:1.6rem; color:var(--ink); font-weight:900;}
+  .stat span{font-size:0.8rem; color:var(--muted);}
+  .route-card{position:relative; background:var(--ink); border-radius:20px; padding:34px 28px 28px; color:#fff; box-shadow:var(--shadow); min-height:400px; overflow:hidden;}
+  .route-card::before{content:''; position:absolute; inset:0; background-image:radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px); background-size:22px 22px; opacity:0.5;}
+  .route-head{position:relative; display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;}
+  .route-head .mono{font-size:0.72rem; color:var(--gold-bright); opacity:0.85;}
+  .route-head h3{color:#fff; font-size:1.02rem; font-weight:700; font-family:'IBM Plex Sans Arabic';}
+  .route-svg-wrap{position:relative; margin:26px 0 10px; height:160px;}
+  .route-city{position:absolute; text-align:center; font-size:0.76rem; color:#EDEBE2;}
+  .route-city b{display:block; font-family:'Tajawal',sans-serif; font-size:0.92rem; color:#fff;}
+  .route-city.from{right:2%; top:8px;} .route-city.to{left:2%; bottom:0;}
+  .manifest{position:relative; margin-top:18px; border-top:1px dashed rgba(255,255,255,0.25); padding-top:16px; display:flex; justify-content:space-between; gap:10px;}
+  .manifest .m-item{font-size:0.72rem; color:rgba(255,255,255,0.65);}
+  .manifest .m-item b{display:block; color:#fff; font-size:0.92rem; font-family:'Space Mono',monospace; margin-bottom:2px;}
+  .manifest .m-item .ok{color:var(--jade-bright);}
+ 
+  /* ================= SECTION GENERIC ================= */
+  section.block{padding:92px 0;}
+  .section-head{max-width:640px; margin-bottom:52px;}
+  .section-head .eyebrow{background:rgba(201,150,46,0.1); color:var(--gold); border-color:rgba(201,150,46,0.25);}
+  .section-head .eyebrow .dot{background:var(--gold);}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.3rem); margin-bottom:14px;}
+  .section-head p{color:var(--muted); font-size:1rem; max-width:56ch;}
+  .head-row{display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;}
+ 
+  /* ================= SERVICES ================= */
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .ticket{position:relative; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:26px 22px 20px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;}
+  .ticket::after{content:''; position:absolute; top:50%; left:-9px; transform:translateY(-50%); width:18px; height:18px; border-radius:50%; background:var(--porcelain); border:1px solid var(--line); border-inline-start:none;}
+  .ticket::before{content:''; position:absolute; top:50%; right:-9px; transform:translateY(-50%); width:18px; height:18px; border-radius:50%; background:var(--porcelain); border:1px solid var(--line); border-inline-end:none;}
+  .ticket:hover{transform:translateY(-6px); box-shadow:var(--shadow); border-color:rgba(20,107,98,0.3);}
+  .ticket .t-code{font-size:0.7rem; color:var(--gold); margin-bottom:12px; display:block;}
+  .ticket .t-icon{width:42px; height:42px; border-radius:10px; background:rgba(20,107,98,0.08); color:var(--jade); display:flex; align-items:center; justify-content:center; margin-bottom:14px; font-size:1.25rem;}
+  .ticket h3{font-size:1.04rem; margin-bottom:8px; font-family:'Tajawal',sans-serif; font-weight:700;}
+  .ticket p{color:var(--muted); font-size:0.9rem;}
+ 
+  /* ================= CATEGORIES ================= */
+  .cat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .cat-card{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:22px 16px; text-align:center; transition:transform .2s ease, box-shadow .2s ease;}
+  .cat-card:hover{transform:translateY(-4px); box-shadow:var(--shadow);}
+  .cat-card .ci{font-size:1.8rem; margin-bottom:10px;}
+  .cat-card span{font-size:0.86rem; color:var(--ink-2); font-weight:600;}
+ 
+  /* ================= PROCESS ================= */
+  .process-list{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative;}
+  .process-list::before{content:''; position:absolute; top:34px; right:12%; left:12%; height:1px; background:repeating-linear-gradient(to left, var(--gold) 0 8px, transparent 8px 16px);}
+  .p-step{padding:0 16px; position:relative;}
+  .p-num{width:64px; height:64px; border-radius:50%; background:var(--ink); color:var(--gold-bright); display:flex; align-items:center; justify-content:center; font-family:'Space Mono',monospace; font-size:1.1rem; font-weight:700; margin-bottom:20px; position:relative; z-index:2;}
+  .p-step h3{font-size:1rem; margin-bottom:8px;} .p-step p{color:var(--muted); font-size:0.88rem;}
+ 
+  /* ================= WHY ================= */
+  .why-wrap{display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center; background:var(--ink); border-radius:24px; padding:56px; color:#fff;}
+  .why-wrap .section-head h2{color:#fff;} .why-wrap .section-head p{color:rgba(255,255,255,0.65);}
+  .why-wrap .eyebrow{background:rgba(228,181,74,0.14); color:var(--gold-bright); border-color:rgba(228,181,74,0.3);}
+  .why-wrap .eyebrow .dot{background:var(--gold-bright);}
+  .why-list{display:grid; gap:16px;}
+  .why-item{display:flex; gap:14px; align-items:flex-start; padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.1);}
+  .why-item:last-child{border-bottom:none;}
+  .why-item .check{flex-shrink:0; width:26px; height:26px; border-radius:50%; background:rgba(28,138,126,0.2); color:var(--jade-bright); display:flex; align-items:center; justify-content:center; font-size:0.8rem; margin-top:2px;}
+  .why-item h4{font-size:0.98rem; margin-bottom:4px; font-family:'Tajawal',sans-serif; font-weight:700;}
+  .why-item p{color:rgba(255,255,255,0.6); font-size:0.86rem;}
+ 
+  /* ================= FEED / POSTS (shared component) ================= */
+  .feed-tabs{display:flex; gap:8px; margin-bottom:22px; flex-wrap:wrap;}
+  .feed-tab{padding:9px 18px; border-radius:999px; font-size:0.84rem; font-weight:600; border:1px solid var(--line); background:var(--paper); color:var(--ink-2);}
+  .feed-tab.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .feed-list{display:grid; gap:14px;}
+  .feed-post{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:20px 22px; transition:box-shadow .2s ease, transform .2s ease;}
+  .feed-post:hover{box-shadow:var(--shadow); transform:translateY(-2px);}
+  .fp-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap;}
+  .fp-badge{font-size:0.7rem; font-weight:700; padding:5px 12px; border-radius:999px;}
+  .fp-badge.service{background:rgba(201,150,46,0.15); color:var(--gold);}
+  .fp-badge.question{background:rgba(20,107,98,0.12); color:var(--jade);}
+  .fp-date{font-size:0.76rem; color:var(--muted);}
+  .feed-post h4{font-size:1rem; margin-bottom:6px; font-family:'Tajawal',sans-serif; font-weight:700;}
+  .feed-post p{color:var(--muted); font-size:0.9rem; margin-bottom:12px;}
+  .fp-meta{display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--ink-2); flex-wrap:wrap; gap:8px;}
+  .fp-author{display:flex; align-items:center; gap:8px;}
+  .fp-avatar{width:28px; height:28px; border-radius:50%; background:linear-gradient(135deg,var(--jade),var(--gold)); display:flex; align-items:center; justify-content:center; color:#fff; font-size:0.72rem; font-weight:700; font-family:'Tajawal',sans-serif; flex-shrink:0;}
+  .fp-cat{font-size:0.76rem; color:var(--muted); background:rgba(11,30,61,0.05); padding:3px 10px; border-radius:999px;}
+  .empty-feed{text-align:center; padding:36px 20px; color:var(--muted); font-size:0.9rem; border:1px dashed var(--line); border-radius:14px;}
+  .market-banner{display:flex; justify-content:space-between; align-items:center; gap:16px; background:var(--ink); color:#fff; border-radius:18px; padding:22px 26px; margin-bottom:28px; flex-wrap:wrap;}
+  .market-banner p{color:rgba(255,255,255,.7); font-size:.88rem; margin:0;}
+  .market-banner .btns{display:flex; gap:10px; flex-wrap:wrap;}
+ 
+  /* ================= TESTIMONIALS ================= */
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .testi-card{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:26px;}
+  .testi-quote{font-size:0.93rem; color:var(--charcoal); margin-bottom:18px; line-height:1.8;}
+  .testi-who{display:flex; align-items:center; gap:12px;}
+  .testi-avatar{width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--jade),var(--gold)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-family:'Tajawal',sans-serif;}
+  .testi-who b{display:block; font-size:0.9rem;} .testi-who span{font-size:0.78rem; color:var(--muted);}
+ 
+  /* ================= FAQ ================= */
+  .faq-list{display:grid; gap:12px; max-width:820px;}
+  details.faq-item{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:18px 20px;}
+  details.faq-item summary{cursor:pointer; font-weight:700; font-family:'Tajawal',sans-serif; font-size:0.98rem; list-style:none; display:flex; justify-content:space-between; align-items:center;}
+  details.faq-item summary::-webkit-details-marker{display:none;}
+  details.faq-item summary::after{content:'+'; font-size:1.3rem; color:var(--gold); font-weight:400;}
+  details.faq-item[open] summary::after{content:'−';}
+  details.faq-item p{color:var(--muted); font-size:0.9rem; margin-top:12px;}
+ 
+  /* ================= CONTACT ================= */
+  .contact-wrap{display:grid; grid-template-columns:1fr 1fr; gap:48px; background:var(--paper); border:1px solid var(--line); border-radius:24px; padding:52px; box-shadow:var(--shadow);}
+  .contact-info h2{font-size:1.8rem; margin-bottom:14px;}
+  .contact-info p{color:var(--muted); margin-bottom:26px; max-width:42ch;}
+  .whatsapp-box{display:flex; align-items:center; gap:14px; background:rgba(20,107,98,0.07); border:1px solid rgba(20,107,98,0.2); border-radius:14px; padding:16px 18px; margin-bottom:16px;}
+  .whatsapp-box .ico{width:42px; height:42px; border-radius:50%; background:var(--jade); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.15rem; flex-shrink:0;}
+  .whatsapp-box b{display:block; font-size:0.92rem;} .whatsapp-box span{font-size:0.8rem; color:var(--muted);}
+  form{display:grid; gap:14px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  label{font-size:0.8rem; color:var(--ink-2); margin-bottom:6px; display:block; font-weight:600;}
+  input, select, textarea{width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--line); background:#fff; font-family:inherit; font-size:0.9rem; color:var(--charcoal); transition:border-color .2s ease;}
+  input:focus, select:focus, textarea:focus{border-color:var(--jade);}
+  textarea{resize:vertical; min-height:88px;}
+  .done-msg{display:none; color:var(--jade); font-size:0.86rem; margin-top:2px; font-weight:600;}
+ 
+  /* ================= AUTH VIEWS ================= */
+  .auth-shell{min-height:70vh; display:flex; align-items:center; justify-content:center; padding:70px 0;}
+  .auth-card{width:min(440px,92%); background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:40px 34px; box-shadow:var(--shadow);}
+  .auth-icon{width:54px; height:54px; border-radius:14px; background:var(--ink); color:var(--gold-bright); display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:20px;}
+  .auth-card h2{font-size:1.5rem; margin-bottom:8px;}
+  .auth-card > p{color:var(--muted); font-size:0.9rem; margin-bottom:26px;}
+  .auth-switch{text-align:center; margin-top:18px; font-size:0.86rem; color:var(--muted);}
+  .auth-switch a{color:var(--jade); font-weight:600;}
+ 
+  /* ================= DASHBOARD ================= */
+  .dash-topbar{background:var(--ink); color:#fff; padding:34px 0;}
+  .dash-topbar .container{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;}
+  .dash-user{display:flex; align-items:center; gap:14px;}
+  .dash-avatar{width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg,var(--jade),var(--gold)); display:flex; align-items:center; justify-content:center; font-weight:700; font-family:'Tajawal',sans-serif; font-size:1.1rem; flex-shrink:0;}
+  .dash-user h3{color:#fff; font-size:1.1rem; margin-bottom:2px;}
+  .dash-user .role-badge{font-size:0.72rem; background:rgba(228,181,74,0.18); color:var(--gold-bright); padding:3px 12px; border-radius:999px; font-weight:700;}
+  .dash-body{padding:56px 0;}
+  .dash-grid{display:grid; grid-template-columns:1fr 1.4fr; gap:32px; align-items:flex-start;}
+  .dash-card{background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:28px; position:sticky; top:100px;}
+  .dash-card h3{font-size:1.1rem; margin-bottom:6px;}
+  .dash-card > p.hint{color:var(--muted); font-size:0.86rem; margin-bottom:20px;}
+  .dash-stats{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px;}
+  .dash-stat{background:var(--porcelain); border-radius:12px; padding:14px; text-align:center;}
+  .dash-stat b{display:block; font-family:'Tajawal',sans-serif; font-size:1.3rem; color:var(--ink);}
+  .dash-stat span{font-size:0.76rem; color:var(--muted);}
+ 
+  /* reveal animation */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.show{opacity:1; transform:translateY(0);}
+ 
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+ 
+  /* ================= FOOTER ================= */
+  footer{background:var(--ink); color:rgba(255,255,255,0.7); padding:54px 0 24px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:36px; margin-bottom:38px;}
+  .footer-grid .logo{color:#fff; margin-bottom:14px;}
+  .footer-grid p{font-size:0.86rem; color:rgba(255,255,255,0.5); max-width:32ch;}
+  .footer-col h5{color:#fff; font-size:0.88rem; margin-bottom:16px; font-family:'Tajawal',sans-serif;}
+  .footer-col a{display:block; font-size:0.85rem; color:rgba(255,255,255,0.55); margin-bottom:10px; transition:color .2s ease;}
+  .footer-col a:hover{color:var(--gold-bright);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.1); padding-top:22px; display:flex; justify-content:space-between; font-size:0.78rem; color:rgba(255,255,255,0.45); flex-wrap:wrap; gap:10px;}
+ 
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .cat-grid{grid-template-columns:repeat(3,1fr);}
+    .process-list{grid-template-columns:repeat(2,1fr); row-gap:32px;} .process-list::before{display:none;}
+    .why-wrap{grid-template-columns:1fr; padding:38px 26px;}
+    .testi-grid{grid-template-columns:1fr;}
+    .contact-wrap{grid-template-columns:1fr; padding:34px 24px;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .dash-grid{grid-template-columns:1fr;}
+    .dash-card{position:static;}
+  }
+  @media (max-width:600px){
+    .services-grid{grid-template-columns:1fr;} .cat-grid{grid-template-columns:repeat(2,1fr);}
+    .stats-row{flex-wrap:wrap; gap:16px;} .stat{flex:1 1 40%;}
+    .form-row{grid-template-columns:1fr;} .footer-grid{grid-template-columns:1fr;}
+    .nav-actions .btn span.full{display:none;}
+  }
+</style>
+</head>
+<body>
+ 
+<!-- ============ SPLASH INTRO ============ -->
+<div id="splash" role="presentation">
+  <div class="sp-cloud c1">☁️</div>
+  <div class="sp-cloud c2">☁️</div>
+  <div class="sp-sun"></div>
+  <div class="sp-text">
+    <span class="mono">CANTON BRIDGE · EST. 2018</span>
+    <h1>كانتون بريدج</h1>
+    <p>الرحلة من الصين لعندك بتبدأ من هنا...</p>
+  </div>
+  <div class="sp-sea">
+    <svg class="sp-wave w1" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,40 C150,90 350,0 600,40 C850,80 1050,10 1200,40 L1200,120 L0,120 Z"></path></svg>
+    <svg class="sp-wave w2" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,60 C200,20 400,90 600,55 C800,20 1000,90 1200,55 L1200,120 L0,120 Z"></path></svg>
+  </div>
+  <div class="sp-island">🏝️</div>
+  <div class="sp-ship">🚢</div>
+  <button id="skipSplash" class="btn btn-gold btn-sm">ادخل الموقع ←</button>
+</div>
+ 
+<div id="app">
+ 
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" onclick="goto('home');return false;"><span class="logo-mark">CB</span> كانتون بريدج</a>
+      <div class="nav-links">
+        <a onclick="goto('home');return false;">الرئيسية</a>
+        <a onclick="goto('market');return false;">السوق</a>
+        <a onclick="goto('home','why');return false;">ليه إحنا</a>
+        <a onclick="goto('home','contact');return false;">تواصل</a>
+      </div>
+      <div class="nav-actions" id="navActions"></div>
+    </nav>
+  </div>
+</header>
+ 
+<main>
+ 
+<!-- ============ HOME VIEW ============ -->
+<div class="view" id="view-home">
+ 
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> وسيط تجاري موثوق منذ 2018</div>
+        <h1>من مصانع الصين لباب بيتك<br>بثقة <span>وشفافية كاملة</span></h1>
+        <p class="lead">إحنا الجسر بين التجار والمصانع في الصين وبين عملائنا في أي دولة. بنبحثلك عن المورد الصح، بنفحص البضاعة قبل ما تتشحن، وبنوصلها لباب بيتك بدون ما تقلق على حاجة.</p>
+        <div class="hero-actions">
+          <a onclick="goto('home','contact');return false;" class="btn btn-gold">اطلب عرض سعر مجاني</a>
+          <a onclick="goto('market');return false;" class="btn btn-ghost">تصفح السوق</a>
+        </div>
+        <div class="stats-row">
+          <div class="stat"><b>+2400</b><span>شحنة وصلت بأمان</span></div>
+          <div class="stat"><b>+45</b><span>دولة بنشحن لها</span></div>
+          <div class="stat"><b>7 سنين</b><span>خبرة في السوق الصيني</span></div>
+          <div class="stat"><b>98٪</b><span>نسبة رضا العملاء</span></div>
+        </div>
+      </div>
+ 
+      <div class="route-card">
+        <div class="route-head">
+          <div><span class="mono">SHIPMENT · TRACKING</span><h3>من قوانجتشو لعندك</h3></div>
+          <span class="mono" style="color:#8fa0b8;">#CB-2026</span>
+        </div>
+        <div class="route-svg-wrap">
+          <svg viewBox="0 0 320 140" width="100%" height="100%" style="position:absolute; inset:0;">
+            <path d="M 270 25 C 180 20, 120 120, 40 115" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+            <path d="M 270 25 C 180 20, 120 120, 40 115" fill="none" stroke="#E4B54A" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round">
+              <animate attributeName="stroke-dashoffset" from="0" to="-140" dur="3.5s" repeatCount="indefinite"/>
+            </path>
+            <circle cx="270" cy="25" r="5" fill="#E4B54A"/>
+            <circle cx="40" cy="115" r="5" fill="#1C8A7E"/>
+          </svg>
+          <div class="route-city from"><b>قوانجتشو</b>الصين</div>
+          <div class="route-city to"><b>وجهتك</b>أي دولة</div>
+        </div>
+        <div class="manifest">
+          <div class="m-item">حالة الفحص<b class="ok">✓ تم القبول</b></div>
+          <div class="m-item">التخليص الجمركي<b class="ok">✓ جاهز</b></div>
+          <div class="m-item">طريقة الشحن<b>بحري / جوي</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="block" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="dot"></span> خدماتنا</div>
+        <h2>كل حلقات السلسلة، في مكان واحد</h2>
+        <p>من لحظة ما تحدد المنتج اللي عايزه، لحد ما يوصلك — إحنا بنمسك كل خطوة بنفسنا.</p>
+      </div>
+      <div class="services-grid">
+        <div class="ticket reveal"><span class="t-code mono">SVC · 01</span><div class="t-icon">🔍</div><h3>البحث عن المورد المناسب</h3><p>بنلقالك المصنع أو التاجر الصح اللي يقدملك أفضل سعر وجودة، من شبكة علاقاتنا في الصين.</p></div>
+        <div class="ticket reveal"><span class="t-code mono">SVC · 02</span><div class="t-icon">🤝</div><h3>التفاوض والتعاقد</h3><p>بنتفاوض بالنيابة عنك على السعر والكمية والمواصفات، ونتابع التعاقد لحد ما يتحدد كل شيء.</p></div>
+        <div class="ticket reveal"><span class="t-code mono">SVC · 03</span><div class="t-icon">🧪</div><h3>فحص الجودة قبل الشحن</h3><p>فريقنا في الصين بيعاين البضاعة فعليًا قبل الشحن، وبيبعتلك تقرير مصور مفصل قبل ما نشحن.</p></div>
+        <div class="ticket reveal"><span class="t-code mono">SVC · 04</span><div class="t-icon">🚢</div><h3>الشحن الدولي</h3><p>شحن بحري للكميات الكبيرة، وجوي أو إكسبريس للشحنات المستعجلة — لأي دولة في العالم.</p></div>
+        <div class="ticket reveal"><span class="t-code mono">SVC · 05</span><div class="t-icon">📋</div><h3>التخليص الجمركي</h3><p>بنجهزلك كل الأوراق المطلوبة ونتابع التخليص الجمركي في بلدك عشان توصلك بأسرع وقت.</p></div>
+        <div class="ticket reveal"><span class="t-code mono">SVC · 06</span><div class="t-icon">🔐</div><h3>دفع آمن بضمان</h3><p>فلوسك بتتحول للمورد بعد ما نتأكد من مطابقة البضاعة، عشان تكون مطمن على استثمارك.</p></div>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="block" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="dot"></span> قطاعاتنا</div>
+        <h2>بنشتغل في أي قطاع منتجات</h2>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card reveal"><div class="ci">📱</div><span>إلكترونيات</span></div>
+        <div class="cat-card reveal"><div class="ci">👗</div><span>ملابس وأزياء</span></div>
+        <div class="cat-card reveal"><div class="ci">💍</div><span>إكسسوارات</span></div>
+        <div class="cat-card reveal"><div class="ci">🛋️</div><span>أثاث ومفروشات</span></div>
+        <div class="cat-card reveal"><div class="ci">💄</div><span>مستحضرات تجميل</span></div>
+        <div class="cat-card reveal"><div class="ci">🧸</div><span>ألعاب أطفال</span></div>
+        <div class="cat-card reveal"><div class="ci">🚗</div><span>قطع غيار وسيارات</span></div>
+        <div class="cat-card reveal"><div class="ci">⚙️</div><span>معدات وآلات</span></div>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="block" id="process">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="dot"></span> إزاي بنشتغل</div>
+        <h2>من الطلب للتوصيل في 4 خطوات</h2>
+        <p>عملية واضحة، وبنبعتلك تحديث في كل خطوة عشان تكون متابع شحنتك أول بأول.</p>
+      </div>
+      <div class="process-list">
+        <div class="p-step reveal"><div class="p-num">01</div><h3>تبعتلنا طلبك</h3><p>ابعتلنا المنتج اللي عايزه، المواصفات، والكمية — ولو عندك رابط أو صورة، ابعتها كمان.</p></div>
+        <div class="p-step reveal"><div class="p-num">02</div><h3>نلقالك المورد الأنسب</h3><p>بنبحث ونتفاوض مع أكتر من مورد، وبنرجعلك بأفضل عرض سعر وجودة.</p></div>
+        <div class="p-step reveal"><div class="p-num">03</div><h3>نفحص ونجهز الشحن</h3><p>بنعاين البضاعة، نبعتلك تقرير مصور، وبعد موافقتك بنجهزها للشحن.</p></div>
+        <div class="p-step reveal"><div class="p-num">04</div><h3>توصلك لباب بيتك</h3><p>بنتابع الشحنة خطوة بخطوة لحد ما توصلك بالكامل، مع تحديثات مستمرة.</p></div>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="block" id="why">
+    <div class="container">
+      <div class="why-wrap reveal">
+        <div>
+          <div class="section-head" style="margin-bottom:0;">
+            <div class="eyebrow"><span class="dot"></span> ليه تختارنا</div>
+            <h2>وسيط محترم، مش سمسار</h2>
+            <p>فيه فرق كبير بين حد بيوصلك برقم تليفون مورد، وبين شريك بيحمي مصلحتك من أول لحظة لآخر واحدة.</p>
+          </div>
+        </div>
+        <div class="why-list">
+          <div class="why-item"><div class="check">✓</div><div><h4>فريق مقيم في الصين</h4><p>مش بنشتغل عن بعد بس — عندنا ناس فعليًا على الأرض تعاين وتتابع.</p></div></div>
+          <div class="why-item"><div class="check">✓</div><div><h4>شفافية في كل خطوة</h4><p>بتشوف سعر المورد الحقيقي وعمولتنا واضحة من الأول، من غير مفاجآت.</p></div></div>
+          <div class="why-item"><div class="check">✓</div><div><h4>ضمان مطابقة البضاعة</h4><p>لو البضاعة وصلت مخالفة للمتفق عليه، بنتابع معاك لحل المشكلة مع المورد.</p></div></div>
+          <div class="why-item"><div class="check">✓</div><div><h4>تواصل يومي واضح</h4><p>هتعرف شحنتك فين بالظبط في كل مرحلة، من غير ما تسأل إنت.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="block">
+    <div class="container">
+      <div class="head-row reveal" style="margin-bottom:30px;">
+        <div class="section-head" style="margin-bottom:0;">
+          <div class="eyebrow"><span class="dot"></span> السوق</div>
+          <h2>أحدث المنشورات</h2>
+          <p>عروض من تجار موثوقين، وأسئلة حقيقية من عملاء بيستوردوا دلوقتي.</p>
+        </div>
+        <a onclick="goto('market');return false;" class="btn btn-ghost btn-sm">شوف السوق كامل ←</a>
+      </div>
+      <div class="feed-list" id="homeFeedPreview"></div>
+    </div>
+  </section>
+ 
+  <section class="block" id="testimonials">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="dot"></span> آراء عملائنا</div>
+        <h2>عملاء وثقوا فينا، ووصلتهم بضاعتهم</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal"><p class="testi-quote">"كنت متردد أول مرة أستورد من الصين، بس المتابعة والفحص قبل الشحن خلاني مطمن تمامًا. البضاعة وصلت زي ما اتفقنا بالظبط."</p><div class="testi-who"><div class="testi-avatar">أ</div><div><b>أحمد الشريف</b><span>السعودية</span></div></div></div>
+        <div class="testi-card reveal"><p class="testi-quote">"أكتر حاجة عجبتني إن التفاوض كان بالنيابة عني، ووفرلي سعر أحسن بكتير من اللي كنت هاخده لوحدي."</p><div class="testi-who"><div class="testi-avatar">س</div><div><b>سارة منصور</b><span>مصر</span></div></div></div>
+        <div class="testi-card reveal"><p class="testi-quote">"التخليص الجمركي كان بيهدني قبل كده. دلوقتي بيتعمل كامل من غيري وأنا بس بستنى الشحنة توصل."</p><div class="testi-who"><div class="testi-avatar">خ</div><div><b>خالد المري</b><span>الإمارات</span></div></div></div>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="block">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="dot"></span> أسئلة شائعة</div>
+        <h2>عندك سؤال؟ يمكن نكون جاوبنا عليه هنا</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item"><summary>إيه أقل كمية ممكن أطلبها؟</summary><p>بيختلف حسب المورد والمنتج، لكن غالبًا بنقدر نلقالك موردين يقبلوا كميات صغيرة للبداية، خصوصًا لو عايز تجرب قبل ما تكبّر الطلبية.</p></details>
+        <details class="faq-item"><summary>كام تاخد الشحنة عادة؟</summary><p>الشحن الجوي بياخد من 7-14 يوم، والبحري من 25-45 يوم حسب الوجهة، وبنبعتلك رقم تتبع أول ما تتشحن.</p></details>
+        <details class="faq-item"><summary>لو البضاعة وصلت مختلفة عن المتفق عليه؟</summary><p>إحنا بنفحص قبل الشحن أصلًا عشان نتجنب ده، لكن لو حصل أي اختلاف بنتابع معاك لحل المشكلة مباشرة مع المورد.</p></details>
+        <details class="faq-item"><summary>هل لازم أكون تاجر عشان أستورد؟</summary><p>لا، بنشتغل مع أفراد وشركات على حد سواء — الفرق بس في الكمية وطريقة الشحن الأنسب لك.</p></details>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="block" id="contact">
+    <div class="container">
+      <div class="contact-wrap reveal">
+        <div class="contact-info">
+          <h2>جاهز تبدأ طلبك؟</h2>
+          <p>ابعتلنا تفاصيل المنتج اللي محتاجه، وهنرجعلك بعرض سعر خلال 24 ساعة.</p>
+          <div class="whatsapp-box"><div class="ico">💬</div><div><b>تواصل مباشر على واتساب</b><span>رد سريع خلال ساعات العمل</span></div></div>
+        </div>
+        <form onsubmit="event.preventDefault(); this.querySelector('.done-msg').style.display='block'; this.reset();">
+          <div class="form-row">
+            <div><label>الاسم</label><input type="text" placeholder="اسمك الكامل" required></div>
+            <div><label>الدولة</label><input type="text" placeholder="بلدك" required></div>
+          </div>
+          <div><label>المنتج المطلوب</label><input type="text" placeholder="مثال: إكسسوارات موبايل، ملابس، أجهزة كهربائية..."></div>
+          <div><label>تفاصيل إضافية</label><textarea placeholder="الكمية المطلوبة، المواصفات، وأي تفاصيل تانية..."></textarea></div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:6px;">ابعت الطلب</button>
+          <p class="done-msg">تم استلام طلبك، هنتواصل معاك قريب ✓</p>
+        </form>
+      </div>
+    </div>
+  </section>
+ 
+</div><!-- /view-home -->
+ 
+<!-- ============ MARKET VIEW ============ -->
+<div class="view" id="view-market" hidden>
+  <section class="block" style="padding-top:56px;">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="dot"></span> السوق</div>
+        <h2>عروض التجار وأسئلة العملاء</h2>
+        <p>تصفح كل المنشورات، أو سجّل دخولك عشان تنشر عرضك أو سؤالك بنفسك.</p>
+      </div>
+      <div class="market-banner reveal">
+        <div>
+          <h3 style="color:#fff; font-size:1rem; margin-bottom:4px;">مش مسجل دخول لسه؟</h3>
+          <p>سجّل كتاجر عشان تنشر خدماتك، أو كعميل عشان تسأل عن أي منتج.</p>
+        </div>
+        <div class="btns">
+          <a onclick="goto('trader-login');return false;" class="btn btn-gold btn-sm">دخول تاجر</a>
+          <a onclick="goto('customer-login');return false;" class="btn btn-primary btn-sm">دخول عميل</a>
+        </div>
+      </div>
+      <div class="feed-tabs">
+        <button class="feed-tab active" data-filter="all" onclick="setMarketFilter('all',this)">الكل</button>
+        <button class="feed-tab" data-filter="service" onclick="setMarketFilter('service',this)">عروض تجار</button>
+        <button class="feed-tab" data-filter="question" onclick="setMarketFilter('question',this)">أسئلة عملاء</button>
+      </div>
+      <div class="feed-list" id="marketFeed"></div>
+    </div>
+  </section>
+</div><!-- /view-market -->
+ 
+<!-- ============ TRADER LOGIN VIEW ============ -->
+<div class="view" id="view-trader-login" hidden>
+  <div class="container">
+    <div class="auth-shell">
+      <div class="auth-card">
+        <div class="auth-icon">🏭</div>
+        <h2>دخول التاجر</h2>
+        <p>سجّل دخولك عشان تنشر عروض خدماتك وتوصل لعملاء جدد.</p>
+        <form onsubmit="event.preventDefault(); loginAs('trader', this);">
+          <div style="margin-bottom:14px;"><label>اسم التاجر / المصنع</label><input id="trader-name" type="text" placeholder="مثال: مصنع دايموند للإكسسوارات" required></div>
+          <div style="margin-bottom:14px;"><label>رقم الواتساب</label><input type="tel" placeholder="+20 1xx xxx xxxx" required></div>
+          <div style="margin-bottom:20px;"><label>المدينة في الصين</label><input type="text" placeholder="مثال: قوانجتشو"></div>
+          <button type="submit" class="btn btn-gold btn-block">دخول للوحة التاجر</button>
+        </form>
+        <p class="auth-switch">مش تاجر؟ <a onclick="goto('customer-login');return false;">سجّل دخول كعميل</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ============ CUSTOMER LOGIN VIEW ============ -->
+<div class="view" id="view-customer-login" hidden>
+  <div class="container">
+    <div class="auth-shell">
+      <div class="auth-card">
+        <div class="auth-icon">🧳</div>
+        <h2>دخول العميل</h2>
+        <p>سجّل دخولك عشان تسأل عن أي خدمة وتتابع طلباتك.</p>
+        <form onsubmit="event.preventDefault(); loginAs('customer', this);">
+          <div style="margin-bottom:14px;"><label>الاسم</label><input id="customer-name" type="text" placeholder="اسمك الكامل" required></div>
+          <div style="margin-bottom:14px;"><label>رقم الواتساب</label><input type="tel" placeholder="+20 1xx xxx xxxx" required></div>
+          <div style="margin-bottom:20px;"><label>الدولة</label><input type="text" placeholder="بلدك"></div>
+          <button type="submit" class="btn btn-primary btn-block">دخول للوحة العميل</button>
+        </form>
+        <p class="auth-switch">إنت تاجر؟ <a onclick="goto('trader-login');return false;">سجّل دخول كتاجر</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ============ TRADER DASHBOARD ============ -->
+<div class="view" id="view-trader-dashboard" hidden>
+  <div class="dash-topbar">
+    <div class="container">
+      <div class="dash-user">
+        <div class="dash-avatar" id="traderAvatar">ت</div>
+        <div><h3 id="traderWelcomeName">التاجر</h3><span class="role-badge">حساب تاجر</span></div>
+      </div>
+      <a onclick="logout();return false;" class="btn btn-ghost btn-sm" style="border-color:rgba(255,255,255,.4); color:#fff;">تسجيل خروج</a>
+    </div>
+  </div>
+  <section class="dash-body">
+    <div class="container dash-grid">
+      <div class="dash-card">
+        <h3>انشر عرض خدمة جديد</h3>
+        <p class="hint">اكتب تفاصيل الخدمة أو المنتج اللي بتوفره، وهيظهر لكل العملاء في السوق.</p>
+        <form onsubmit="submitTraderPost(event)">
+          <div style="margin-bottom:14px;"><label>عنوان العرض</label><input id="tp-title" type="text" placeholder="مثال: شحن دفعات إكسسوارات بالجملة" required></div>
+          <div style="margin-bottom:14px;"><label>القطاع</label>
+            <select id="tp-cat">
+              <option>إلكترونيات</option><option>ملابس وأزياء</option><option>إكسسوارات</option><option>أثاث ومفروشات</option><option>مستحضرات تجميل</option><option>ألعاب أطفال</option><option>قطع غيار وسيارات</option><option>معدات وآلات</option>
+            </select>
+          </div>
+          <div style="margin-bottom:18px;"><label>تفاصيل العرض</label><textarea id="tp-body" placeholder="اكتب تفاصيل الخدمة، الكمية المتاحة، المدة المتوقعة..." required></textarea></div>
+          <button type="submit" class="btn btn-gold btn-block">نشر العرض</button>
+        </form>
+        <div class="dash-stats">
+          <div class="dash-stat"><b id="traderPostCount">0</b><span>منشوراتي</span></div>
+          <div class="dash-stat"><b id="traderQuestionCount">0</b><span>أسئلة عملاء بالسوق</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="feed-tabs">
+          <button class="feed-tab active" data-filter="mine" onclick="setTraderFilter('mine',this)">منشوراتي</button>
+          <button class="feed-tab" data-filter="all" onclick="setTraderFilter('all',this)">كل السوق</button>
+        </div>
+        <div class="feed-list" id="traderFeed"></div>
+      </div>
+    </div>
+  </section>
+</div>
+ 
+<!-- ============ CUSTOMER DASHBOARD ============ -->
+<div class="view" id="view-customer-dashboard" hidden>
+  <div class="dash-topbar">
+    <div class="container">
+      <div class="dash-user">
+        <div class="dash-avatar" id="customerAvatar">ع</div>
+        <div><h3 id="customerWelcomeName">العميل</h3><span class="role-badge">حساب عميل</span></div>
+      </div>
+      <a onclick="logout();return false;" class="btn btn-ghost btn-sm" style="border-color:rgba(255,255,255,.4); color:#fff;">تسجيل خروج</a>
+    </div>
+  </div>
+  <section class="dash-body">
+    <div class="container dash-grid">
+      <div class="dash-card">
+        <h3>اسأل عن خدمة</h3>
+        <p class="hint">اكتب سؤالك عن منتج أو خدمة، والتجار المسجلين هيقدروا يردوا عليك.</p>
+        <form onsubmit="submitCustomerPost(event)">
+          <div style="margin-bottom:14px;"><label>عنوان السؤال</label><input id="cq-title" type="text" placeholder="مثال: محتاج أستورد كمية ملابس أطفال" required></div>
+          <div style="margin-bottom:14px;"><label>القطاع</label>
+            <select id="cq-cat">
+              <option>إلكترونيات</option><option>ملابس وأزياء</option><option>إكسسوارات</option><option>أثاث ومفروشات</option><option>مستحضرات تجميل</option><option>ألعاب أطفال</option><option>قطع غيار وسيارات</option><option>معدات وآلات</option>
+            </select>
+          </div>
+          <div style="margin-bottom:18px;"><label>تفاصيل السؤال</label><textarea id="cq-body" placeholder="اكتب سؤالك: الكمية، الوجهة، أي تفاصيل تانية..." required></textarea></div>
+          <button type="submit" class="btn btn-primary btn-block">نشر السؤال</button>
+        </form>
+        <div class="dash-stats">
+          <div class="dash-stat"><b id="customerQuestionCount">0</b><span>أسئلتي</span></div>
+          <div class="dash-stat"><b id="customerOfferCount">0</b><span>عروض متاحة</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="feed-tabs">
+          <button class="feed-tab active" data-filter="mine" onclick="setCustomerFilter('mine',this)">أسئلتي</button>
+          <button class="feed-tab" data-filter="all" onclick="setCustomerFilter('all',this)">تصفح عروض التجار</button>
+        </div>
+        <div class="feed-list" id="customerFeed"></div>
+      </div>
+    </div>
+  </section>
+</div>
+ 
+</main>
+ 
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo"><span class="logo-mark">CB</span> كانتون بريدج</div>
+        <p>وسيطك الموثوق بين مصانع وتجار الصين وعملاء العالم — من الفكرة للتوصيل.</p>
+      </div>
+      <div class="footer-col"><h5>الخدمات</h5><a onclick="goto('home','services');return false;">البحث عن مورد</a><a onclick="goto('home','services');return false;">فحص الجودة</a><a onclick="goto('home','services');return false;">الشحن الدولي</a></div>
+      <div class="footer-col"><h5>الشركة</h5><a onclick="goto('home','process');return false;">إزاي بنشتغل</a><a onclick="goto('home','why');return false;">ليه إحنا</a><a onclick="goto('market');return false;">السوق</a></div>
+      <div class="footer-col"><h5>تواصل</h5><a onclick="goto('home','contact');return false;">واتساب</a><a onclick="goto('home','contact');return false;">البريد الإلكتروني</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 كانتون بريدج. جميع الحقوق محفوظة.</span><span>صُنع بثقة بين الصين والعالم</span></div>
+  </div>
+</footer>
+ 
+</div><!-- /app -->
+ 
+<script>
+  /* ---------- SPLASH ---------- */
+  window.addEventListener('load', () => {
+    const splash = document.getElementById('splash');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const duration = reduced ? 300 : 5600;
+    const dismiss = () => { splash.classList.add('hide'); setTimeout(()=> splash.style.display='none', 800); };
+    const t = setTimeout(dismiss, duration);
+    document.getElementById('skipSplash').addEventListener('click', ()=>{ clearTimeout(t); dismiss(); });
+  });
+ 
+  /* ---------- REVEAL ON SCROLL ---------- */
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); observer.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+ 
+  /* ---------- STATE ---------- */
+  let currentUser = null; // {name, role}
+  let posts = [
+    {id:'p1', type:'service', author:'مصنع دايموند للإكسسوارات', title:'شحن دفعات إكسسوارات موبايل بالجملة', body:'بنوفر شحن بحري وجوي لإكسسوارات الموبايل بالجملة من قوانجتشو، مع فحص جودة كامل قبل الشحن وأسعار تنافسية للكميات من 500 قطعة.', category:'إلكترونيات', date:'قبل يومين'},
+    {id:'p2', type:'question', author:'محمود عبد الله', title:'محتاج أستورد كمية ملابس أطفال', body:'عايز أعرف الحد الأدنى للكمية وإيه المدة المتوقعة للشحن البحري لمصر؟', category:'ملابس وأزياء', date:'قبل يوم'},
+    {id:'p3', type:'service', author:'جوانزو ترست ترايدنج', title:'توريد قطع غيار سيارات أصلية وتجارية', body:'شبكة موردين موثوقة لقطع الغيار مع ضمان مطابقة المواصفات وفحص قبل الشحن لأي دولة عربية.', category:'قطع غيار وسيارات', date:'قبل 3 أيام'},
+    {id:'p4', type:'question', author:'ريم الحوسني', title:'إيه أفضل طريقة شحن لكمية صغيرة من مستحضرات التجميل؟', body:'الكمية حوالي 50 كرتونة، محتاجة أعرف التكلفة التقريبية والمدة المتوقعة.', category:'مستحضرات تجميل', date:'اليوم'},
+    {id:'p5', type:'service', author:'قوانجتشو فورنيتشر هب', title:'أثاث ومفروشات جاهزة للتصدير بالحاويات', body:'نوفر تحميل حاويات كاملة أو جزئية من الأثاث المكتبي والمنزلي، مع تغليف احترافي وتأمين على الشحنة.', category:'أثاث ومفروشات', date:'قبل 4 أيام'}
+  ];
+  let marketFilter = 'all';
+  let traderFilter = 'mine';
+  let customerFilter = 'mine';
+ 
+  async function loadPosts(){
+    try{
+      const r = await window.storage.get('cb_posts', true);
+      if(r && r.value){ posts = JSON.parse(r.value); }
+    }catch(e){ /* storage not available, keep seed data */ }
+    renderAllFeeds();
+  }
+  function persistPosts(){
+    try{ window.storage && window.storage.set('cb_posts', JSON.stringify(posts), true); }catch(e){}
+  }
+ 
+  function initials(name){ return (name||'؟').trim().charAt(0); }
+ 
+  function postCard(p){
+    const badge = p.type === 'service' ? '<span class="fp-badge service">عرض خدمة</span>' : '<span class="fp-badge question">سؤال عميل</span>';
+    return `<div class="feed-post">
+      <div class="fp-top">${badge}<span class="fp-date">${p.date}</span></div>
+      <h4>${escapeHtml(p.title)}</h4>
+      <p>${escapeHtml(p.body)}</p>
+      <div class="fp-meta">
+        <div class="fp-author"><div class="fp-avatar">${initials(p.author)}</div><span>${escapeHtml(p.author)}</span></div>
+        <span class="fp-cat">${escapeHtml(p.category)}</span>
+      </div>
+    </div>`;
+  }
+  function escapeHtml(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+ 
+  function renderList(containerId, list){
+    const el = document.getElementById(containerId);
+    if(!el) return;
+    if(!list.length){ el.innerHTML = '<div class="empty-feed">مفيش منشورات هنا لسه.</div>'; return; }
+    el.innerHTML = list.map(postCard).join('');
+  }
+ 
+  function renderAllFeeds(){
+    renderList('homeFeedPreview', posts.slice(0,3));
+    const marketList = marketFilter === 'all' ? posts : posts.filter(p=>p.type===marketFilter);
+    renderList('marketFeed', marketList);
+ 
+    if(currentUser && currentUser.role === 'trader'){
+      const mine = posts.filter(p=>p.author===currentUser.name && p.type==='service');
+      const list = traderFilter === 'mine' ? mine : posts;
+      renderList('traderFeed', list);
+      document.getElementById('traderPostCount').textContent = mine.length;
+      document.getElementById('traderQuestionCount').textContent = posts.filter(p=>p.type==='question').length;
+    }
+    if(currentUser && currentUser.role === 'customer'){
+      const mine = posts.filter(p=>p.author===currentUser.name && p.type==='question');
+      const list = customerFilter === 'mine' ? mine : posts.filter(p=>p.type==='service');
+      renderList('customerFeed', list);
+      document.getElementById('customerQuestionCount').textContent = mine.length;
+      document.getElementById('customerOfferCount').textContent = posts.filter(p=>p.type==='service').length;
+    }
+  }
+ 
+  function setMarketFilter(f, btn){ marketFilter=f; document.querySelectorAll('#view-market .feed-tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderAllFeeds(); }
+  function setTraderFilter(f, btn){ traderFilter=f; document.querySelectorAll('#view-trader-dashboard .feed-tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderAllFeeds(); }
+  function setCustomerFilter(f, btn){ customerFilter=f; document.querySelectorAll('#view-customer-dashboard .feed-tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderAllFeeds(); }
+ 
+  function submitTraderPost(ev){
+    ev.preventDefault();
+    const title = document.getElementById('tp-title').value.trim();
+    const cat = document.getElementById('tp-cat').value;
+    const body = document.getElementById('tp-body').value.trim();
+    if(!title || !body) return;
+    posts.unshift({id:'p'+Date.now(), type:'service', author:currentUser.name, title, body, category:cat, date:'الآن'});
+    persistPosts();
+    ev.target.reset();
+    traderFilter='mine';
+    document.querySelectorAll('#view-trader-dashboard .feed-tab').forEach(b=>b.classList.remove('active'));
+    document.querySelector('#view-trader-dashboard .feed-tab[data-filter="mine"]').classList.add('active');
+    renderAllFeeds();
+  }
+  function submitCustomerPost(ev){
+    ev.preventDefault();
+    const title = document.getElementById('cq-title').value.trim();
+    const cat = document.getElementById('cq-cat').value;
+    const body = document.getElementById('cq-body').value.trim();
+    if(!title || !body) return;
+    posts.unshift({id:'p'+Date.now(), type:'question', author:currentUser.name, title, body, category:cat, date:'الآن'});
+    persistPosts();
+    ev.target.reset();
+    customerFilter='mine';
+    document.querySelectorAll('#view-customer-dashboard .feed-tab').forEach(b=>b.classList.remove('active'));
+    document.querySelector('#view-customer-dashboard .feed-tab[data-filter="mine"]').classList.add('active');
+    renderAllFeeds();
+  }
+ 
+  /* ---------- AUTH ---------- */
+  function loginAs(role, form){
+    const nameEl = form.querySelector(role === 'trader' ? '#trader-name' : '#customer-name');
+    const name = nameEl.value.trim();
+    if(!name) return;
+    currentUser = {name, role};
+    if(role === 'trader'){
+      document.getElementById('traderWelcomeName').textContent = 'أهلاً بيك، ' + name;
+      document.getElementById('traderAvatar').textContent = initials(name);
+      traderFilter='mine';
+    } else {
+      document.getElementById('customerWelcomeName').textContent = 'أهلاً بيك، ' + name;
+      document.getElementById('customerAvatar').textContent = initials(name);
+      customerFilter='mine';
+    }
+    renderNavActions();
+    showView(role + '-dashboard');
+    renderAllFeeds();
+  }
+  function logout(){ currentUser = null; renderNavActions(); showView('home'); }
+ 
+  function renderNavActions(){
+    const el = document.getElementById('navActions');
+    if(currentUser){
+      el.innerHTML = `<a onclick="goto('${currentUser.role}-dashboard');return false;" class="btn btn-ghost btn-sm">لوحتي</a><a onclick="logout();return false;" class="btn btn-primary btn-sm">خروج</a>`;
+    } else {
+      el.innerHTML = `<a onclick="goto('trader-login');return false;" class="btn btn-ghost btn-sm"><span class="full">دخول </span>تاجر</a><a onclick="goto('customer-login');return false;" class="btn btn-primary btn-sm"><span class="full">دخول </span>عميل</a>`;
+    }
+  }
+ 
+  /* ---------- ROUTER ---------- */
+  function showView(name){
+    document.querySelectorAll('.view').forEach(v => { v.hidden = (v.id !== 'view-' + name); });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  function goto(view, anchorId){
+    showView(view);
+    if(anchorId){
+      setTimeout(()=>{ const el = document.getElementById(anchorId); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
+    }
+  }
+ 
+  /* ---------- INIT ---------- */
+  renderNavActions();
+  loadPosts();
+</script>
+ 
+</body>
+</html>
